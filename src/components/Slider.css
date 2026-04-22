@@ -1,9 +1,15 @@
+/* ============================= */
+/* RESET */
+/* ============================= */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+/* ============================= */
+/* MAIN CONTAINER */
+/* ============================= */
 .slider {
   width: 100%;
   height: 100vh;
@@ -12,52 +18,55 @@
   background: linear-gradient(135deg, #0f2027, #2ecc71);
 }
 
-/* Progress Bar */
-.progress-bar {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 5px;
-  background: rgba(255,255,255,0.2);
-  z-index: 10;
-}
-
-.progress {
-  height: 100%;
-  background: #2ecc71;
-  transition: 0.4s;
-}
-
-/* Slider */
+/* ============================= */
+/* SLIDER TRACK */
+/* ============================= */
 .slider-track {
   display: flex;
-  transition: transform 0.6s ease-in-out;
+  width: 100%;
   height: 100%;
+  transition: transform 0.6s ease-in-out;
 }
 
+/* ============================= */
+/* SLIDE */
+/* ============================= */
 .slide {
   min-width: 100%;
+  width: 100%;
   height: 100%;
   position: relative;
+  flex-shrink: 0;
 }
 
+/* ============================= */
+/* IMAGE */
+/* ============================= */
 .slide img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   filter: brightness(0.7);
 }
 
-/* Overlay */
+/* ============================= */
+/* OVERLAY */
+/* ============================= */
 .overlay {
   position: absolute;
   width: 100%;
   height: 100%;
-  background: linear-gradient(to right, rgba(0,0,0,0.7), rgba(0,0,0,0.2));
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.7),
+    rgba(0, 0, 0, 0.2)
+  );
 }
 
-/* Content */
+/* ============================= */
+/* CONTENT */
+/* ============================= */
 .content {
   position: absolute;
   top: 50%;
@@ -84,7 +93,9 @@
   opacity: 0.9;
 }
 
-/* Animation */
+/* ============================= */
+/* ANIMATION */
+/* ============================= */
 @keyframes fadeUp {
   from {
     opacity: 0;
@@ -96,7 +107,9 @@
   }
 }
 
-/* Controls */
+/* ============================= */
+/* CONTROLS */
+/* ============================= */
 .controls {
   position: absolute;
   bottom: 20px;
@@ -126,7 +139,9 @@
   cursor: not-allowed;
 }
 
-/* Dots */
+/* ============================= */
+/* DOTS */
+/* ============================= */
 .dots {
   position: absolute;
   bottom: 70px;
@@ -150,62 +165,89 @@
 }
 
 /* ============================= */
-/* 📱 MOBILE RESPONSIVE (COMPLETE) */
+/* PROGRESS BAR */
 /* ============================= */
+.progress-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.2);
+  z-index: 10;
+}
 
+.progress {
+  height: 100%;
+  background: #2ecc71;
+  transition: 0.4s;
+}
+
+/* ============================= */
+/* 📱 MOBILE RESPONSIVE */
+/* ============================= */
 @media (max-width: 768px) {
 
-  /* Content box mobile pe bottom me shift */
+  .slide {
+    display: flex;
+    align-items: flex-end;
+  }
+
   .content {
-    left: 20px;
-    right: 20px;
-    top: auto;
+    left: 16px;
+    right: 16px;
     bottom: 120px;
+    top: auto;
     transform: none;
+
     max-width: 100%;
-    padding: 18px;
+    padding: 16px;
+    border-radius: 16px;
   }
 
-  /* Title */
   .content h2 {
-    font-size: 1.8rem;
+    font-size: 1.6rem;
   }
 
-  /* Description */
   .content p {
-    font-size: 0.95rem;
+    font-size: 0.9rem;
   }
 
-  /* Buttons layout */
   .controls {
-    flex-direction: row;
-    justify-content: center;
+    position: absolute;
     bottom: 20px;
-    gap: 8px;
+    left: 0;
+    width: 100%;
+    transform: none;
+
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
   }
 
   .controls button {
-    padding: 8px 14px;
-    font-size: 0.8rem;
+    padding: 8px 12px;
+    font-size: 0.75rem;
   }
 
-  /* Dots adjust */
   .dots {
     bottom: 70px;
   }
 }
 
-
-/* 📱 EXTRA SMALL DEVICES */
+/* ============================= */
+/* 📱 EXTRA SMALL */
+/* ============================= */
 @media (max-width: 480px) {
 
   .content {
     bottom: 110px;
-    padding: 15px;
+    padding: 14px;
   }
 
   .content h2 {
-    font-size: 1.4rem;
+    font-size: 1.3rem;
   }
 
   .content p {
@@ -213,14 +255,14 @@
   }
 
   .controls button {
-    font-size: 0.75rem;
+    font-size: 0.7rem;
     padding: 6px 10px;
   }
 }
 
-
-/* 🖼️ IMAGE FIX */
-.slide img {
-  object-fit: cover;
-  object-position: center;
+/* ============================= */
+/* EXTRA FIX */
+/* ============================= */
+html, body, #root {
+  height: 100%;
 }
