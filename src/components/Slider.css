@@ -148,3 +148,79 @@
   opacity: 1;
   background: #2ecc71;
 }
+
+/* ============================= */
+/* 📱 MOBILE RESPONSIVE (COMPLETE) */
+/* ============================= */
+
+@media (max-width: 768px) {
+
+  /* Content box mobile pe bottom me shift */
+  .content {
+    left: 20px;
+    right: 20px;
+    top: auto;
+    bottom: 120px;
+    transform: none;
+    max-width: 100%;
+    padding: 18px;
+  }
+
+  /* Title */
+  .content h2 {
+    font-size: 1.8rem;
+  }
+
+  /* Description */
+  .content p {
+    font-size: 0.95rem;
+  }
+
+  /* Buttons layout */
+  .controls {
+    flex-direction: row;
+    justify-content: center;
+    bottom: 20px;
+    gap: 8px;
+  }
+
+  .controls button {
+    padding: 8px 14px;
+    font-size: 0.8rem;
+  }
+
+  /* Dots adjust */
+  .dots {
+    bottom: 70px;
+  }
+}
+
+
+/* 📱 EXTRA SMALL DEVICES */
+@media (max-width: 480px) {
+
+  .content {
+    bottom: 110px;
+    padding: 15px;
+  }
+
+  .content h2 {
+    font-size: 1.4rem;
+  }
+
+  .content p {
+    font-size: 0.8rem;
+  }
+
+  .controls button {
+    font-size: 0.75rem;
+    padding: 6px 10px;
+  }
+}
+
+
+/* 🖼️ IMAGE FIX */
+.slide img {
+  object-fit: cover;
+  object-position: center;
+}

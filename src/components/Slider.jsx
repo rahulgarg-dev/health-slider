@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import "./Slider.css";
 
+// Slides data 
 const slides = [
   {
     id: 1,
@@ -35,27 +36,35 @@ const slides = [
 ];
 
 export default function Slider() {
+    // current slide konsi chalri hai
   const [current, setCurrent] = useState(0);
+//   ye fullscreen k liye pure div ko target krega
   const sliderRef = useRef(null);
+//   it is used for track fullscreen
   const [isFull, setIsFull] = useState(false);
 
+//   next button function isme agr last slide ni h tho he aage jayega otherwise ni jayega
   const nextSlide = () => {
     if (current < slides.length - 1) {
       setCurrent(current + 1);
     }
   };
 
+//   previous button isme agar first slide ni hai tho he piche jao
   const prevSlide = () => {
     if (current > 0) {
       setCurrent(current - 1);
     }
   };
 
+//   fullscreen toggle function
   const toggleFullScreen = () => {
     if (!document.fullscreenElement) {
+        // fullscreen on
       sliderRef.current.requestFullscreen();
       setIsFull(true);
     } else {
+        // fullscreen off
       document.exitFullscreen();
       setIsFull(false);
     }
@@ -73,6 +82,7 @@ export default function Slider() {
   }, [current]);
 
   return (
+    // main slider container
     <div className="slider" ref={sliderRef}>
       
       {/* Progress Bar */}
